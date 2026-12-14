@@ -21,16 +21,16 @@ requirements:
     - hatchling
   run:
     - python >={{ python_min }}
-    - numpy <2
-    - scipy
-    - openmdao >=3.27
+    - numpy >=2.0
+    - scipy >=1.13
+    - openmdao >=3.39
 
 test:
   requires:
     - aiounittest
     - numpydoc >=1.1
     - parameterized
-    - pycodestyle >=2.4.0
+    - packaging
     - pyoptsparse
     - testflo >=1.3.6
     # not fully testing viz YET, but does fulfill undocumented tornado dep
