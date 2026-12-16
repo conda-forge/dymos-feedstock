@@ -1,7 +1,7 @@
 import os
 import subprocess
 import sys
-from os.path import join, dirname
+from pathlib import Path
 
 import dymos
 
@@ -10,17 +10,9 @@ os.environ.update({
     "OPENMDAO_USE_MPI": "0",
 })
 
-test_files_to_delete = [
-    # requires git command, not necessary to test this here
-    ["test", "test_pycodestyle.py"],
-    # seems to be a tolerance issue on this test for 1.13.1
-    ["examples", "hull_problem", "test", "test_hull_problem.py"]
-]
-
-[
-    os.unlink(join(dirname(dymos.__file__), *tf2d))
-    for tf2d in test_files_to_delete
-]
+# Excluded since 1.13.1 due to a numerical tolerance issue.
+hull_test = Path(dymos.__file__).parent / "examples/hull_problem/test/test_hull_problem.py"
+hull_test.unlink(missing_ok=True)
 
 tests = [
     ["testflo", "--numprocs", "1", "dymos", "-v", "--pre_announce"],
